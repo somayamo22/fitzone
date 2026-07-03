@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <style>
+        * {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  line-height: 1.6;
+  background-color: #f5f5f5;
+  color: #333;
+}
+
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 40px;
+  background-color: #6e0707;
+  color: white;
+}
+
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 20px;
+}
+
+.nav-links a {
+  color: white;
+  text-decoration: none;
+}
+
+.hero {
+  height: 80vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  background-image: url("https://i.ibb.co/0VmBwsNH/fit.jpg");
+  background-position: center;
+  background-size: cover;
+  color: white;
+  padding: 20px;
+}
+
+.hero h1 {
+  font-size: 3rem;
+  margin-bottom: 10px;
+}
+
+.hero p {
+  font-size: 1.2rem;
+  margin-bottom: 20px;
+}
+
+.btn {
+  padding: 10px 20px;
+  background-color: #1ab918;
+  color: white;
+  text-decoration: none;
+  border-radius: 5px;
+}
+.programs {
+  padding: 60px 20px;
+  text-align: center; /* centers the section heading and description */
+  background-color: #f5f5f5;
+}
+.programs p {
+  margin-bottom: 30px;
+}
+
+.programs-container {
+  display: flex;
+  flex-wrap: wrap;       /* allow cards to go to the next line */
+  justify-content: center; /* center cards on every row */
+  align-items: strech;
+  gap: 30px;             /* space between cards */
+  max-width: 1200px;     /* limit container width */
+  margin: 0 auto;        /* center the container itself */
+}
+
+
+/* Individual card styling */
+.card {
+  background: white; /* card background */
+  width: 280px; /* fixed width for uniformity */
+  padding: 20px;
+  border-radius: 15px; /* rounded corners */
+  box-shadow: 0 6px 15px rgba(0,0,0,0.1); /* subtle shadow */
+  text-align: left;
+  transition: transform 0.3s ease, box-shadow 0.3s ease; /* smooth hover animation */
+  display: flex;
+  flex-direction: column; /* stack image, text and list vertically */
+   flex: 0 0 280px; /* fixed width, no grow/shrink */
+   margin: 0;
+  
+
+}
+
+/* Hover effect for interactivity */
+.card:hover {
+  transform: translateY(-10px); /* slight lift */
+  box-shadow: 0 12px 25px rgba(0,0,0,0.2); /* stronger shadow */
+}
+
+/* Image container to center image and control size */
+.img-box {
+  width: 100%;
+  height: 180px; /* uniform height */
+  overflow: hidden; /* hide overflow */
+  border-radius: 12px;
+  margin-bottom: 15px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Image inside container */
+.img-box img {
+  max-width: 100%;
+  max-height: 100%; /* keep aspect ratio */
+  display: block;
+}
+
+/* Card title */
+.card h3 {
+  font-size: 1.4rem;
+  margin-bottom: 10px;
+}
+
+/* Card description */
+.card p {
+  font-size: 1rem;
+  margin-bottom: 10px;
+}
+
+/* Card list of activities */
+.card ul {
+  list-style: disc;
+  padding-left: 20px;
+  font-size: 0.95rem;
+}
+
+/* Schedule section styling */
+.schedule {
+  padding: 60px 40px;
+  text-align: center;
+}
+
+/* Table styling */
+.schedule table {
+  width: 100%;
+  border-collapse: collapse; /* remove double borders */
+  margin-top: 20px;
+  background: white; /* table background */
+  box-shadow: 0 6px 15px rgba(0,0,0,0.1); /* subtle shadow */
+}
+
+/* Table header */
+.schedule th {
+  background-color: rgb(131, 17, 144); /* header color */
+  color: white;
+  padding: 15px;
+  font-size: 1rem;
+}
+
+/* Table cells */
+.schedule td {
+  padding: 12px;
+  border-bottom: 1px solid #ddd; /* subtle separator */
+  font-size: 0.95rem;
+}
+
+/* Zebra striping for better readability */
+.schedule tbody tr:nth-child(even) {
+  background-color: #f9f9f9;
+}
+
+/* Hover effect for rows */
+.schedule tbody tr:hover {
+  background-color: #ffe6e6; /* light highlight on hover */
+  transition: background-color 0.3s ease;
+}
+
+/* Membership section */
+.membership {
+  padding: 60px 40px;
+  text-align: center;
+}
+
+/* Form styling */
+.membership form {
+  max-width: 400px;
+  margin: 0 auto; /* center form */
+  display: flex;
+  flex-direction: column;
+  gap: 15px; /* spacing between fields */
+  background: white;
+  padding: 30px;
+  border-radius: 15px;
+  box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+}
+
+/* Labels */
+.membership label {
+  text-align: left;
+  font-weight: bold;
+  margin-bottom: 5px;
+}
+
+/* Input fields and textarea */
+.membership input,
+.membership select,
+.membership textarea {
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 1rem;
+  width: 100%;
+  outline: none;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.membership textarea{
+    resize: none;
+}
+
+/* Focus effect */
+.membership input:focus,
+.membership select:focus,
+.membership textarea:focus {
+  border-color: #31830b;
+  box-shadow: 0 0 5px rgba(21, 232, 67, 0.5);
+}
+
+/* Submit button */
+.membership button {
+  padding: 12px;
+  background-color: #ed5656;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+/* Hover effect for button */
+.membership button:hover {
+  background-color: #cd0303;
+  transform: translateY(-3px);
+}
+
+/* Media section */
+.media {
+  padding: 60px 40px;
+  text-align: center;
+}
+
+/* Section heading and description */
+.media h2 {
+  font-size: 2rem;
+  margin-bottom: 10px;
+}
+
+.media p {
+  font-size: 1rem;
+  margin-bottom: 30px;
+}
+
+/* Video container */
+.media .video {
+  margin-bottom: 20px;
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+}
+
+/* Video element responsive */
+.media .video video {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Footer container */
+footer {
+  background-color:#6e0707 ;
+  color: white;
+  padding: 40px 20px;
+  text-align: center;
+}
+
+
+.footer-content {
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+/* Footer heading */
+.footer-content h3 {
+  font-size: 1.8rem;
+  margin-bottom: 15px;
+}
+
+/* Footer description */
+.footer-content p {
+  font-size: 1rem;
+  margin-bottom: 20px;
+}
+
+/* Footer links */
+.footer-links {
+  list-style: none;
+  display: flex;
+  justify-content: center;
+  gap: 25px;
+  margin-bottom: 20px;
+  padding: 0;
+}
+
+.footer-links a {
+  color: white;
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.3s ease;
+}
+
+/* Hover effect for links */
+.footer-links a:hover {
+  color: #ff4d4d; /* brand color highlight */
+}
+
+/* Copyright text */
+footer .copyright {
+  font-size: 0.9rem;
+  color: #aaa;
+}
+
+
+@media (max-width: 992px) {
+  .programs-container {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+
+  .hero h1 {
+    font-size: 2.5rem;
+  }
+
+  .membership form {
+    padding: 20px;
+  }
+}
+
+@media (max-width: 768px) {
+  .navbar {
+    flex-direction: column;
+    gap: 15px;
+    text-align: center;
+  }
+
+  .programs-container {
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .hero h1 {
+    font-size: 2rem;
+  }
+
+  .membership form {
+    width: 100%;
+  }
+
+  .footer-links {
+    flex-direction: column;
+    gap: 10px;
+  }
+}
+    </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <header>
+      <nav class="navbar">
+    <div class="logo"><strong>FitZone</strong></div>
+
+    <ul class="nav-links">
+      <li><a href="#">Home</a></li>
+      <li><a href="#">Programs</a></li>
+      <li><a href="#">Schedule</a></li>
+      <li><a href="#">Membership</a></li>
+      <li><a href="#">Contact</a></li>
+    </ul>
+  </nav>
+
+
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+      <div class="hero-content">
+    <h1>Build Your Strength</h1>
+    <p>Join FitZone and start your fitness journey today.</p>
+    <a href="#" class="btn">Get Started</a>
+  </div>
+
+
+  </section>
+
+  <!-- Programs Section -->
+  <section class="programs">
+    
+  <h2>Our Programs</h2>
+  <p>Choose the program that fits your goal and start your fitness journey.</p>
+
+  <div class="programs-container">
+
+    <div class="card">
+      <div class="img-box">
+
+        <img src="https://static.vecteezy.com/system/resources/thumbnails/047/553/330/small/illustration-of-a-man-lifting-weights-vector.jpg" alt="Strength Training" />
+      </div>
+      <h3>Strength Training</h3>
+      <p>Build muscle and increase strength with professional equipment.</p>
+      <ul>
+        <li>Weight lifting</li>
+        <li>Resistance training</li>
+        <li>Muscle growth plans</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      
+      <div class="img-box">
+
+       <img src="https://img.pikbest.com/origin/09/23/23/638pIkbEsTIvX.png!sw800" alt="Cardio Workout" />
+      </div>
+      <h3>Cardio</h3>
+      <p>Burn calories and improve heart health with active workouts.</p>
+      <ul>
+        <li>Running sessions</li>
+        <li>HIIT training</li>
+        <li>Fat burning exercises</li>
+      </ul>
+    </div>
+
+    <div class="card">
+       <div class="img-box">
+
+       <img src="https://cdn.pixabay.com/photo/2020/08/17/08/34/yoga-5494713_640.png" alt="Yoga Class" />
+      </div>
+      
+      <h3>Yoga</h3>
+      <p>Improve flexibility and reduce stress with calm exercises.</p>
+      <ul>
+        <li>Breathing control</li>
+        <li>Stretching</li>
+        <li>Meditation</li>
+      </ul>
+    </div>
+
+  </div>
+
+  </section>
+
+  <!-- Schedule Section -->
+<section class="schedule">
+
+  <h2>Weekly Schedule</h2>
+  <p>Check your weekly training plan and class timings.</p>
+
+  <table>
+
+    <thead>
+      <tr>
+        <th>Day</th>
+        <th>Morning</th>
+        <th>Evening</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr>
+        <td>Sunday</td>
+        <td>Cardio</td>
+        <td>Yoga</td>
+      </tr>
+
+      <tr>
+        <td>Monday</td>
+        <td>Strength</td>
+        <td>Cardio</td>
+      </tr>
+
+      <tr>
+        <td>Tuesday</td>
+        <td>Yoga</td>
+        <td>Strength</td>
+      </tr>
+
+      <tr>
+        <td>Wednesday</td>
+        <td>Cardio</td>
+        <td>Yoga</td>
+      </tr>
+    </tbody>
+
+  </table>
+
+</section>
+
+  <!-- Membership Section -->
+<section class="membership">
+
+  <h2>Join FitZone</h2>
+  <p>Fill in your details and start your fitness journey today.</p>
+
+  <form>
+
+    <label for="name">Full Name</label>
+    <input type="text" id="name" name="name" required>
+
+    <label for="email">Email</label>
+    <input type="email" id="email" name="email" required>
+
+    <label for="goal">Fitness Goal</label>
+    <select id="goal" name="goal">
+      <option value="strength">Strength</option>
+      <option value="cardio">Cardio</option>
+      <option value="flexibility">Flexibility</option>
+    </select>
+
+    <label for="message">Message</label>
+    <textarea id="message" name="message" rows="4"></textarea>
+
+    <button type="submit">Register Now</button>
+
+  </form>
+
+</section>
+<!-- Media Section  -->
+<section class="media">
+
+  <h2>Fitness Motivation</h2>
+  <p>Watch and listen to stay motivated during your journey.</p>
+
+  <!-- Video -->
+  <div class="video">
+    <video controls width="100%">
+      <source src="https://www.pexels.com/download/video/5735352/" type="video/mp4">
+      Your browser does not support the video tag.
+    </video>
+  </div>
+
+
+</section>
+  <!-- Footer -->
+<footer>
+
+  <div class="footer-content">
+
+    <h3>FitZone</h3>
+    <p>Your journey to a stronger and healthier life starts here.</p>
+
+    <ul class="footer-links">
+      <li><a href="#">Home</a></li>
+      <li><a href="#">Programs</a></li>
+      <li><a href="#">Schedule</a></li>
+      <li><a href="#">Membership</a></li>
+    </ul>
+
+    <p class="copyright">
+      © 2026 FitZone. All Rights Reserved.
+    </p>
+
+  </div>
+
+</footer>
+</body>
+</html>
